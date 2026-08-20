@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gengo 言語 — a cute, fast online language translator.">
+    <title>Gengo 言語 — Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
+
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Gengo home">
+            <img src="GengoLogo.png" alt="Gengo 言語 Language Translator logo">
+        </a>
+
+        <nav class="nav">
+            <a class="nav-link active" href="#translator">⌂ <span>Translator</span></a>
+            <a class="nav-link" href="#history">◷ <span>History</span></a>
+            <a class="nav-link" href="#favorites">♡ <span>Favorites</span></a>
+            <a class="nav-link" href="#about">ⓘ <span>About</span></a>
+        </nav>
+
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch theme">
+            <span id="themeIcon">☀️</span>
+            <span class="toggle-track"><span class="toggle-knob"></span></span>
+        </button>
+    </header>
+
+    <main id="translator" class="container">
+        <section class="hero">
+            <div>
+                <span class="eyebrow">🌎 LANGUAGE TRANSLATOR</span>
+                <h1>Translate the world with <span>Gengo.</span></h1>
+                <p>Fast, friendly translations with a little extra ✨</p>
+            </div>
+            <div class="hero-orb">言<br><small>語</small></div>
+        </section>
+
+        <section class="translator-card">
+            <div class="language-row">
+                <div class="language-select-wrap">
+                    <label for="fromLanguage">From</label>
+                    <select id="fromLanguage"></select>
+                </div>
+
+                <button id="swapButton" class="swap-button" type="button" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+                <div class="language-select-wrap">
+                    <label for="toLanguage">To</label>
+                    <select id="toLanguage"></select>
+                </div>
+            </div>
+
+            <div class="translation-grid">
+                <section class="text-panel">
+                    <div class="panel-top">
+                        <span>Original <b id="fromName">English</b></span>
+                        <button id="speakInput" class="icon-button" type="button" title="Speak original">🔊</button>
+                    </div>
+
+                    <textarea id="inputText" maxlength="5000" placeholder="Type something to translate..."></textarea>
+
+                    <div class="panel-bottom">
+                        <span id="characterCount">0 / 5000</span>
+                        <button id="clearButton" class="mini-button" type="button">🗑️ Clear</button>
+                    </div>
+                </section>
+
+                <section class="text-panel result-panel">
+                    <div class="panel-top">
+                        <span>Translation <b id="toName">Spanish</b></span>
+                        <div class="button-group">
+                            <button id="copyButton" class="icon-button" type="button" title="Copy translation">📋</button>
+                            <button id="speakOutput" class="icon-button" type="button" title="Speak translation">🔊</button>
+                            <button id="favoriteButton" class="icon-button" type="button" title="Save translation">♡</button>
+                        </div>
+                    </div>
+
+                    <textarea id="outputText" placeholder="Your translation will appear here..." readonly></textarea>
+
+                    <div class="panel-bottom">
+                        <span id="translationStatus">Ready when you are ✨</span>
+                    </div>
+                </section>
+            </div>
+
+            <button id="translateButton" class="translate-button" type="button">
+                <span>🌎</span> Translate
+            </button>
+
+            <div class="quick-tools">
+                <button id="quickSpeak" class="tool-button" type="button">🎙️ Speak Input</button>
+                <button id="quickCopy" class="tool-button" type="button">📋 Copy Text</button>
+                <button id="quickClear" class="tool-button" type="button">🧹 Clear</button>
+            </div>
+
+            <div class="popular">
+                <strong>Popular:</strong>
+                <button class="popular-chip" data-from="en" data-to="ja">🇯🇵 Japanese</button>
+                <button class="popular-chip" data-from="en" data-to="ko">🇰🇷 Korean</button>
+                <button class="popular-chip" data-from="en" data-to="fr">🇫🇷 French</button>
+                <button class="popular-chip" data-from="en" data-to="de">🇩🇪 German</button>
+                <button class="popular-chip" data-from="en" data-to="zh-CN">🇨🇳 Chinese</button>
+                <button class="popular-chip" data-from="en" data-to="es">🇪🇸 Spanish</button>
+            </div>
+        </section>
+
+        <section id="history" class="info-card">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">◷ HISTORY</span>
+                    <h2>Recent translations</h2>
+                </div>
+                <button id="clearHistory" class="ghost-button" type="button">Clear history</button>
+            </div>
+            <div id="historyList" class="history-list">
+                <p class="empty-state">Your recent translations will appear here.</p>
+            </div>
+        </section>
+
+        <section id="favorites" class="info-card">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">♡ FAVORITES</span>
+                    <h2>Saved translations</h2>
+                </div>
+                <button id="clearFavorites" class="ghost-button" type="button">Clear favorites</button>
+            </div>
+            <div id="favoriteList" class="history-list">
+                <p class="empty-state">Save a translation with ♡ and it will appear here.</p>
+            </div>
+        </section>
+
+        <section id="about" class="feature-grid">
+            <article class="feature-card">
+                <span>🌎</span>
+                <h3>100+ Languages</h3>
+                <p>Choose from a huge selection of languages and regional variants.</p>
+            </article>
+            <article class="feature-card">
+                <span>✨</span>
+                <h3>Smooth Animations</h3>
+                <p>Playful motion, hover effects and a polished Gengo-style interface.</p>
+            </article>
+            <article class="feature-card">
+                <span>🔊</span>
+                <h3>Text-to-Speech</h3>
+                <p>Listen to your original text or translation using your browser.</p>
+            </article>
+            <article class="feature-card">
+                <span>🌙</span>
+                <h3>Light & Dark</h3>
+                <p>Switch themes whenever you want. Your choice is remembered.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <strong>Gengo 言語</strong>
+        <span>Fast • Smart • Beautiful ✨</span>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
